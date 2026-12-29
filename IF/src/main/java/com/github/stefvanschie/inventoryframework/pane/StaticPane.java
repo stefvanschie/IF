@@ -230,7 +230,7 @@ public class StaticPane extends Pane implements Flippable, Rotatable {
 			throw new IllegalArgumentException("rotation isn't divisible by 90");
 		}
 
-		this.rotation = rotation % 360;
+		this.rotation = Math.floorMod(rotation, 360);
 	}
 
 	/**
