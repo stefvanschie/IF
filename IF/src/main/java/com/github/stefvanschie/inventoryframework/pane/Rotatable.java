@@ -13,9 +13,8 @@ import org.w3c.dom.Element;
 public interface Rotatable {
 
     /**
-     * Sets the rotation of this pane. The rotation is in degrees and can only be in increments of 90. Anything higher
-     * than 360, will be lowered to a value in between [0, 360) while maintaining the same rotational value. E.g. 450
-     * degrees becomes 90 degrees, 1080 degrees becomes 0, etc.
+     * Sets the rotation of this pane in increments of 90 degrees. The rotation is normalized to the range [0, 360).
+     * For example, -90 degrees becomes 270 degrees and 450 degrees becomes 90 degrees.
      *
      * This method fails for any pane that has a length and height which are unequal.
      *

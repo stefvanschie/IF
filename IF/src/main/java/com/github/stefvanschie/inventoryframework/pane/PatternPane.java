@@ -176,11 +176,11 @@ public class PatternPane extends Pane implements Flippable, Rotatable {
             throw new IllegalArgumentException("Rotations can only be applied to square panes");
         }
 
-        if (rotation >= 0 && rotation % 90 != 0) {
-            throw new IllegalArgumentException("Rotation must be non-negative and be a multiple of 90");
+        if (rotation % 90 != 0) {
+            throw new IllegalArgumentException("Rotation must be a multiple of 90");
         }
 
-        this.rotation = rotation % 360;
+        this.rotation = Math.floorMod(rotation, 360);
     }
 
     /**
