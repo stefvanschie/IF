@@ -372,6 +372,10 @@ public class PaginatedPane extends Pane {
         }
 
         this.panes.remove(page);
+
+        if (this.page >= this.panes.size()) {
+            this.page = Math.max(0, this.panes.size() - 1);
+        }
     }
 
     @NotNull
@@ -405,7 +409,7 @@ public class PaginatedPane extends Pane {
     @NotNull
     @Contract(pure = true)
     public Collection<Pane> getPanes(int page) {
-        if (page < 0 || this.page >= this.panes.size()) {
+        if (page < 0 || page >= this.panes.size()) {
             throw new IllegalArgumentException("Invalid page");
         }
 
@@ -434,6 +438,7 @@ public class PaginatedPane extends Pane {
     @Override
     public void clear() {
         panes.clear();
+        this.page = 0;
     }
 
     /**
