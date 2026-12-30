@@ -363,6 +363,9 @@ public class PaginatedPane extends Pane {
      * new sequence of pages will be 0, 1, 2, 3. If the specified page does not exist, then this method will silently do
      * nothing.
      *
+     * If the current page is the last page, deleting any page moves the current page index to the new last page.
+     * If no pages remain, the index is set to zero.
+     *
      * @param page the page to delete
      * @since 0.10.5
      */
@@ -435,6 +438,9 @@ public class PaginatedPane extends Pane {
         return getPanes().stream().flatMap(pane -> pane.getItems().stream()).collect(Collectors.toList());
     }
 
+    /**
+     * Removes all pages and resets the current page index to zero.
+     */
     @Override
     public void clear() {
         panes.clear();

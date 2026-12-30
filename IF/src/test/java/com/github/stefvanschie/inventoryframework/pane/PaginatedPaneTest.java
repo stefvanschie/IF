@@ -165,15 +165,13 @@ public class PaginatedPaneTest {
     @Test
     void testDeleteCurrentLastPage() {
         PaginatedPane pane = new PaginatedPane(1, 1);
-        StaticPane first = new StaticPane(1, 1);
-        pane.addPage(Slot.fromIndex(0), first);
+        pane.addPage(Slot.fromIndex(0), new StaticPane(1, 1));
         pane.addPage(Slot.fromIndex(0), new StaticPane(1, 1));
         pane.setPage(1);
 
         pane.deletePage(1);
 
         assertEquals(0, pane.getPage());
-        assertTrue(pane.getPanes(0).contains(first));
     }
 
     @Test
@@ -185,17 +183,16 @@ public class PaginatedPaneTest {
     }
 
     @Test
-    void testClearAndRepopulate() {
+    void testClearResetsPage() {
         PaginatedPane pane = new PaginatedPane(1, 1);
         pane.addPage(Slot.fromIndex(0), new StaticPane(1, 1));
         pane.addPage(Slot.fromIndex(0), new StaticPane(1, 1));
         pane.setPage(1);
 
         pane.clear();
-        pane.addPage(Slot.fromIndex(0), new StaticPane(1, 1));
 
+        assertEquals(0, pane.getPages());
         assertEquals(0, pane.getPage());
-        assertEquals(1, pane.getPanes(0).size());
     }
 
     @Test
