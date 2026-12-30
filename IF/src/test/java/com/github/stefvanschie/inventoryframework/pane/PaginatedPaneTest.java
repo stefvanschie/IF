@@ -163,6 +163,39 @@ public class PaginatedPaneTest {
     }
 
     @Test
+    void testDeleteCurrentLastPage() {
+        PaginatedPane pane = new PaginatedPane(1, 1);
+        pane.addPage(Slot.fromIndex(0), new StaticPane(1, 1));
+        pane.addPage(Slot.fromIndex(0), new StaticPane(1, 1));
+        pane.setPage(1);
+
+        pane.deletePage(1);
+
+        assertEquals(0, pane.getPage());
+    }
+
+    @Test
+    void testGetPanesPastLastPage() {
+        PaginatedPane pane = new PaginatedPane(1, 1);
+        pane.addPage(Slot.fromIndex(0), new StaticPane(1, 1));
+
+        assertThrows(IllegalArgumentException.class, () -> pane.getPanes(1));
+    }
+
+    @Test
+    void testClearResetsPage() {
+        PaginatedPane pane = new PaginatedPane(1, 1);
+        pane.addPage(Slot.fromIndex(0), new StaticPane(1, 1));
+        pane.addPage(Slot.fromIndex(0), new StaticPane(1, 1));
+        pane.setPage(1);
+
+        pane.clear();
+
+        assertEquals(0, pane.getPages());
+        assertEquals(0, pane.getPage());
+    }
+
+    @Test
     void testDeletePageExists() {
         PaginatedPane pane = new PaginatedPane(1, 1);
 

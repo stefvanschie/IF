@@ -363,6 +363,9 @@ public class PaginatedPane extends Pane {
      * new sequence of pages will be 0, 1, 2, 3. If the specified page does not exist, then this method will silently do
      * nothing.
      *
+     * If the current page is the last page, deleting any page moves the current page index to the new last page.
+     * If no pages remain, the index is set to zero.
+     *
      * @param page the page to delete
      * @since 0.10.5
      */
@@ -372,6 +375,10 @@ public class PaginatedPane extends Pane {
         }
 
         this.panes.remove(page);
+
+        if (this.page >= this.panes.size()) {
+            this.page = Math.max(0, this.panes.size() - 1);
+        }
     }
 
     @NotNull
@@ -405,7 +412,7 @@ public class PaginatedPane extends Pane {
     @NotNull
     @Contract(pure = true)
     public Collection<Pane> getPanes(int page) {
-        if (page < 0 || this.page >= this.panes.size()) {
+        if (page < 0 || page >= this.panes.size()) {
             throw new IllegalArgumentException("Invalid page");
         }
 
@@ -431,9 +438,13 @@ public class PaginatedPane extends Pane {
         return getPanes().stream().flatMap(pane -> pane.getItems().stream()).collect(Collectors.toList());
     }
 
+    /**
+     * Removes all pages and resets the current page index to zero.
+     */
     @Override
     public void clear() {
         panes.clear();
+        this.page = 0;
     }
 
     /**
